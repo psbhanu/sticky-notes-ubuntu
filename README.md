@@ -10,7 +10,7 @@ By **Bhanu PS**.
 | 24.04 LTS | 46 (also 45, 47 to 49) | main build |
 | 26.04 LTS | 50 | main build |
 | 26.10 | 51 | main build |
-| 27.04 (April 2027) | 52 | main build |
+| 27.04 (April 2027) | 52 | added once GNOME 52 is released |
 
 Other distributions with these GNOME versions work the same way.
 
@@ -20,7 +20,7 @@ This extension is based on, and inspired by, [Sticky Notes](https://github.com/j
 
 Changes from the original, made by Bhanu PS in 2026:
 
-- Support for GNOME Shell 42 to 52 (Ubuntu 22.04 LTS to 27.04), from one source
+- Support for GNOME Shell 42 to 51 (Ubuntu 22.04 LTS to 26.10), from one source
 - Cut, copy, paste, select all, undo and redo, from the keyboard and the note menu
 - Double-click to select a word, triple-click to select a line
 - Keep notes above application windows, for every note or for a single note
@@ -65,7 +65,7 @@ The notes are actors in the Shell session, the same kind of widget as the top ba
 
 ## Local development
 
-You need GNOME Shell 42 to 52, plus `git`, `python3`, and `glib-compile-schemas` (from the GLib development tools, usually already installed with GNOME).
+You need GNOME Shell 42 to 51, plus `git`, `python3`, and `glib-compile-schemas` (from the GLib development tools, usually already installed with GNOME).
 
 Clone the repository and install the extension from your checkout:
 
@@ -112,7 +112,7 @@ All code lives in `extension/` as ES modules (GNOME 45 and later).
 
 - **Version differences** are in `extension/compat.js`. Each one is detected by checking whether the feature exists, never by comparing version numbers. Put any new version-specific call there.
 - **GNOME 42-44** use an older module format. `tools/build-legacy.py` generates it from the same source, and `install.sh` uses it automatically on those versions. Never edit the generated files.
-- **`./tools/pack.sh`** builds two zips in `dist/`: `<uuid>.shell-extension.zip` for GNOME 45-52 and `<uuid>.legacy.shell-extension.zip` for GNOME 42-44. Upload both to extensions.gnome.org as versions of the same extension.
+- **`./tools/pack.sh`** builds two zips in `dist/`: `<uuid>.shell-extension.zip` for GNOME 45-51 and `<uuid>.legacy.shell-extension.zip` for GNOME 42-44. Upload both to extensions.gnome.org as versions of the same extension.
 
 Before a release, test on each Ubuntu LTS (22.04, 24.04, 26.04), for example in virtual machines.
 
@@ -128,7 +128,7 @@ pip install -U shexli
 shexli dist/sticky-notes-ubuntu@psbhanu.shell-extension.zip
 ```
 
-Run it on both zips. Shexli may report `shell-version` 52 as a future release. That is expected.
+Run it on both zips. Expect one note: the reviewer checks clipboard use by hand (it is declared in the description).
 
 ## Contributing
 

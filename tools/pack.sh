@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the zips accepted by extensions.gnome.org, one per extension format:
 #
-#   dist/<uuid>.shell-extension.zip         GNOME 45 to 52 (ES modules)
+#   dist/<uuid>.shell-extension.zip         GNOME 45 to 51 (ES modules)
 #   dist/<uuid>.legacy.shell-extension.zip  GNOME 42 to 44 (Ubuntu 22.04)
 #
 # Upload both as separate versions of the same extension. The website
@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MODERN_VERSIONS='["45", "46", "47", "48", "49", "50", "51", "52"]'
+MODERN_VERSIONS='["45", "46", "47", "48", "49", "50", "51"]'
 LEGACY_VERSIONS='["42", "43", "44"]'
 
 uuid="$(python3 -c 'import json; print(json.load(open("extension/metadata.json"))["uuid"])')"

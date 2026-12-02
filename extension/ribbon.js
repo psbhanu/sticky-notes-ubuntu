@@ -235,5 +235,11 @@ export class NoteRibbon {
         this._styles = [];
         this._lists = [];
         this.actor.destroy();
+        this.actor = null;
+        this._view = null;
+        this._row = null;
+        this._left = null;
+        this._right = null;
+        this._size = null;
     }
 }
