@@ -212,21 +212,67 @@ function lineBounds(chars, index) {
     return {start, end};
 }
 
-export function ensureMarker(text, cursor, kind) {
+// The bullet or checkbox button for the lines from `start` to `end`. When
+// every line with text already has that marker, it is removed from them
+// all; otherwise every line gets it, replacing any other marker. Blank lines
+// inside a selection stay blank. Styles and sizes follow the text they were
+// on, and the returned range covers the same lines.
+export function applyMarkers(text, spans, sizes, start, end, kind) {
     const chars = Array.from(text);
-    const at = Math.max(0, Math.min(cursor, chars.length));
-    const {start, end} = lineBounds(chars, at);
-    const mark = lineMark(chars.slice(start, end).join(''));
-    if (mark && mark.kind === kind) {
-        const next = chars.slice(0, start).concat(chars.slice(start + mark.chars));
-        const nextCursor = at < start + mark.chars ? start : Math.max(start, at - mark.chars);
-        return {text: next.join(''), cursor: nextCursor};
+    const from = Math.max(0, Math.min(start, chars.length));
+    let to = Math.max(from, Math.min(end, chars.length));
+    // A selection that ends at the very start of a line leaves that line out.
+    if (to > from && chars[to - 1] === '\n')
+        to -= 1;
+
+    const lines = [];
+    let at = lineBounds(chars, from).start;
+    for (;;) {
+        const bounds = lineBounds(chars, at);
+        lines.push({...bounds, mark: lineMark(chars.slice(bounds.start, bounds.end).join(''))});
+        if (bounds.end >= to || bounds.end >= chars.length)
+            break;
+        at = bounds.end + 1;
     }
-    const old = mark ? mark.chars : 0;
+    const several = lines.length > 1;
+    const targets = several ? lines.filter(line => line.end > line.start) : lines;
+    if (!targets.length)
+        return null;
+    const remove = targets.every(line => line.mark && line.mark.kind === kind);
     const prefix = Array.from(kind === 'bullet' ? bulletPrefix() : checkboxPrefix(false));
-    const next = chars.slice(0, start).concat(prefix, chars.slice(start + old));
-    const nextCursor = at < start + old ? start + prefix.length : at + prefix.length - old;
-    return {text: next.join(''), cursor: nextCursor};
+
+    let nextText = text;
+    let nextSpans = spans;
+    let nextSizes = sizes;
+    let selStart = from;
+    let selEnd = end > start ? Math.max(from, Math.min(end, chars.length)) : from;
+    // Last line first, so earlier line offsets stay valid.
+    for (const line of [...targets].reverse()) {
+        const old = line.mark ? line.mark.chars : 0;
+        const insert = remove ? [] : prefix;
+        if (!old && !insert.length)
+            continue;
+        const before = nextText;
+        const now = Array.from(before);
+        nextText = now.slice(0, line.start).concat(insert, now.slice(line.start + old)).join('');
+        nextSpans = shiftSpans(nextSpans, now.length, line.start, old, insert.length);
+        nextSizes = editSizes(nextSizes, before, line.start, old, insert.length);
+        const move = (p, collapse) => {
+            if (p < line.start)
+                return p;
+            if (collapse && p <= line.start + old)
+                return line.start;
+            if (p >= line.start + old)
+                return p + insert.length - old;
+            return line.start + insert.length;
+        };
+        selEnd = move(selEnd, false);
+        // A selection starting inside a marker keeps the whole line selected.
+        selStart = end > start ? move(selStart, true) : move(selStart, false);
+    }
+    if (end <= start)
+        selEnd = selStart;
+    return {text: nextText, spans: nextSpans, sizes: nextSizes, start: selStart, end: selEnd};
 }
 
 // Backspace inside a marker removes only the marker. The line stays, now

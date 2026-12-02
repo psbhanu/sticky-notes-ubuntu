@@ -8,13 +8,13 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {
+    applyMarkers,
     attributeRuns,
     backspaceMarker,
     charOffset,
     editRange,
     editSizes,
     endList,
-    ensureMarker,
     inheritedStyle,
     lineMark,
     lineRange,
@@ -1454,11 +1454,14 @@ export class NoteBoard {
     _applyMarker(view, kind) {
         if (view.note.locked)
             return;
-        const cursor = view.anchor ? view.anchor[1] : this._range(view)[1];
-        const next = ensureMarker(view.note.text, cursor, kind);
+        const [start, end] = view.anchor ?? this._range(view);
+        const next = applyMarkers(view.note.text, view.note.spans, view.note.sizes, start, end, kind);
         if (!next)
             return;
-        this._commitText(view, next.text, next.cursor);
+        this._commitText(view, next.text, next.end, next.spans, next.sizes);
+        if (next.start !== next.end)
+            view.text.set_selection(next.start, next.end);
+        view.anchor = [next.start, next.end];
         this._keepTyping(view);
     }
 
