@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#fff3a6"/>
+      <stop offset="1" stop-color="#ffd84a"/>
+    </linearGradient>
+    <linearGradient id="glue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5c92e"/>
+      <stop offset="0.55" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#f7d04a"/>
+    </linearGradient>
+    <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8cf"/>
+      <stop offset="0.6" stop-color="#f3cf52"/>
+      <stop offset="1" stop-color="#d9ad25"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f4ea" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#dcd8c8" stop-opacity="0.82"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.6" fill="#c99a12" fill-opacity="0.22"/>
+    </pattern>
+    <filter id="tapeshadow" x="-10%" y="-30%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g transform="rotate(-5 256 256)" filter="url(#shadow)">
+    <!-- note with a peeled bottom-right corner -->
+    <path d="M100 92 H412 V352 L352 420 H100 Z" fill="url(#paper)"/>
+    <!-- adhesive strip along the top edge -->
+    <path d="M100 92 H412 V156 H100 Z" fill="url(#glue)"/>
+    <path d="M100 92 H412 V156 H100 Z" fill="url(#dots)"/>
+    <path d="M100 156.5 H412" stroke="#d8ac1e" stroke-opacity="0.45" stroke-width="3"/>
+    <!-- writing -->
+    <g stroke="#9a6f0a" stroke-opacity="0.45" stroke-width="14" stroke-linecap="round">
+      <path d="M140 214 H372"/>
+      <path d="M140 260 H352"/>
+      <path d="M140 306 H312"/>
+      <path d="M140 352 H262"/>
+    </g>
+    <!-- corner curl -->
+    <path d="M412 352 L352 420 C356 392 366 362 412 352 Z" fill="url(#curl)"/>
+    <path d="M412 352 L352 420" stroke="#c9981a" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+
+  <!-- tape holding the note -->
+  <g transform="rotate(4 256 86)">
+    <path d="M186 62 l6 6 -6 6 6 6 -6 6 6 6 -6 6 H326 l-6 -6 6 -6 -6 -6 6 -6 -6 -6 6 -6 Z"
+          fill="url(#tape)" stroke="#a89f80" stroke-opacity="0.45" stroke-width="2" filter="url(#tapeshadow)"/>
+    <path d="M196 70 H316" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
