@@ -4,6 +4,6 @@
   "description": "Sticky notes on the desktop, in soft pastel colors. Notes stay off the dock, the app switcher, and the overview, and can be kept above other windows.\n\nWhile typing: Ctrl+C/X/V to copy, cut and paste (formatting is kept between notes), Ctrl+Z and Ctrl+Shift+Z to undo and redo, Ctrl+B, Ctrl+I, Ctrl+U and Ctrl+Shift+X for bold, italic, underline and strikethrough, double-click to select a word, triple-click to select a line. The clipboard is read or written only when you cut, copy or paste in a note. Bold, italic, lists and checklists from the note toolbar.\n\nShortcuts: Ctrl+Super+N for a new note, Ctrl+Super+H to show or hide every note.\n\nBased on Sticky Notes by Johanan (https://github.com/johanan-23/gnome-sticky-notes), under the GPL.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.sticky-notes-ubuntu",
-  "version-name": "1.0",
+  "version-name": "1.1",
   "url": "https://github.com/psbhanu/sticky-notes-ubuntu"
 }
