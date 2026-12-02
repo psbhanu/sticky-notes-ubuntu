@@ -122,11 +122,27 @@ const EDIT_KEYS = new Map([
     [Clutter.KEY_A, 'select-all'],
     [Clutter.KEY_y, 'redo'],
     [Clutter.KEY_Y, 'redo'],
+    [Clutter.KEY_b, 'bold'],
+    [Clutter.KEY_B, 'bold'],
+    [Clutter.KEY_i, 'italic'],
+    [Clutter.KEY_I, 'italic'],
+    [Clutter.KEY_u, 'underline'],
+    [Clutter.KEY_U, 'underline'],
+]);
+
+const STYLE_ACTIONS = new Map([
+    ['bold', STYLE_BOLD],
+    ['italic', STYLE_ITALIC],
+    ['underline', STYLE_UNDERLINE],
+    ['strike', STYLE_STRIKE],
 ]);
 
 function editAction(keyval, shift) {
     if (keyval === Clutter.KEY_z || keyval === Clutter.KEY_Z)
         return shift ? 'redo' : 'undo';
+    // Ctrl+Shift+X strikes through, as in most editors; Ctrl+X cuts.
+    if (shift && (keyval === Clutter.KEY_x || keyval === Clutter.KEY_X))
+        return 'strike';
     return EDIT_KEYS.get(keyval) ?? null;
 }
 
@@ -1176,6 +1192,9 @@ export class NoteBoard {
         case 'redo':
             this._redo(view);
             break;
+        default:
+            if (STYLE_ACTIONS.has(action))
+                this._toggleStyle(view, STYLE_ACTIONS.get(action), range ?? this._range(view));
         }
     }
 
@@ -1430,11 +1449,13 @@ export class NoteBoard {
         return [Math.min(start, end), Math.max(start, end)];
     }
 
-    _toggleStyle(view, bit) {
+    // `range` comes from a keyboard shortcut. Toolbar clicks use the range
+    // saved when the pointer went down, before the click could change it.
+    _toggleStyle(view, bit, range = null) {
         if (view.note.locked)
             return;
         const length = Array.from(view.note.text).length;
-        const [start, end] = view.anchor ?? this._range(view);
+        const [start, end] = range ?? view.anchor ?? this._range(view);
         if (start !== end) {
             this._record(view, 'edit', end);
             const result = toggleBit(view.note.spans, length, start, end, bit);

@@ -50,6 +50,8 @@ While typing in a note:
 | Select a word / a line | Double-click / triple-click |
 | Undo | Ctrl+Z |
 | Redo | Ctrl+Shift+Z or Ctrl+Y |
+| Bold, italic, underline | Ctrl+B, Ctrl+I, Ctrl+U |
+| Strikethrough | Ctrl+Shift+X |
 
 The same actions are in a note's right-click menu. Text copied between notes keeps its bold, italic, and sizes; text from other apps pastes as plain text. Each note keeps its own undo history until you log out.
 

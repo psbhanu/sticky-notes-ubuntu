@@ -14,10 +14,10 @@ import {
 import {Cursor, cursorProps, laterAdd, laterRemove, setCursor} from './compat.js';
 
 const STYLES = [
-    {bit: STYLE_BOLD, icon: 'format-text-bold-symbolic', name: 'Bold'},
-    {bit: STYLE_ITALIC, icon: 'format-text-italic-symbolic', name: 'Italic'},
-    {bit: STYLE_UNDERLINE, icon: 'format-text-underline-symbolic', name: 'Underline'},
-    {bit: STYLE_STRIKE, icon: 'format-text-strikethrough-symbolic', name: 'Strikethrough'},
+    {bit: STYLE_BOLD, icon: 'format-text-bold-symbolic', name: 'Bold (Ctrl+B)'},
+    {bit: STYLE_ITALIC, icon: 'format-text-italic-symbolic', name: 'Italic (Ctrl+I)'},
+    {bit: STYLE_UNDERLINE, icon: 'format-text-underline-symbolic', name: 'Underline (Ctrl+U)'},
+    {bit: STYLE_STRIKE, icon: 'format-text-strikethrough-symbolic', name: 'Strikethrough (Ctrl+Shift+X)'},
 ];
 
 export class NoteRibbon {
